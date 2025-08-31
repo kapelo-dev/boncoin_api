@@ -1,0 +1,1 @@
+TRUNCATE TABLE "Sites_Naturels" CASCADE;

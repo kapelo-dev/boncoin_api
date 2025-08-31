@@ -1,0 +1,62 @@
+Explication du fichier importController.js
+======================================
+
+Ce fichier est un contrôleur Node.js qui gère l'importation de données depuis des fichiers Excel vers une base de données PostgreSQL. Voici son fonctionnement détaillé :
+
+1. Configuration Initiale
+- Utilise les modules XLSX pour la lecture des fichiers Excel
+- Définit le répertoire d'upload des fichiers
+- Initialise la connexion à la base de données via Prisma
+
+2. Fonctionnalités Principales :
+
+a) uploadExcel (ligne 13)
+- Gère le téléchargement des fichiers Excel
+- Vérifie que le fichier est bien un fichier Excel (.xlsx ou .xls)
+- Stocke le fichier dans le dossier uploads/
+- Retourne les informations du fichier téléchargé
+
+b) processExcel (ligne 60)
+- Traite le fichier Excel téléchargé
+- Prend en entrée :
+  - filePath : chemin du fichier Excel
+  - sheetTypes : objet définissant le type de chaque feuille du classeur
+- Pour chaque feuille :
+  - Lit les données
+  - Transforme les données selon le type spécifié
+  - Insère les données dans la base de données
+- Gère les erreurs et fournit un rapport détaillé
+- Supprime le fichier après traitement
+
+3. Fonctions Utilitaires :
+
+a) transformData (ligne 254)
+- Transforme les données brutes du Excel en format adapté à la base de données
+- Gère différents types de données (hébergements, restaurants, etc.)
+
+b) createSpecificRecord (ligne 335)
+- Crée des enregistrements spécifiques selon le type de lieu
+- Gère les relations entre les tables
+
+c) validateData (ligne 223)
+- Valide les données avant insertion
+- Vérifie les champs obligatoires
+
+4. Gestion des Erreurs
+- Capture et enregistre les erreurs détaillées
+- Fournit des messages d'erreur clairs
+- Continue le traitement même en cas d'erreur sur certaines lignes
+
+5. Sécurité
+- Vérifie les extensions de fichiers
+- Nettoie les fichiers après traitement
+- Utilise des transactions pour l'intégrité des données
+
+6. Sortie
+- Fournit un rapport complet avec :
+  - Nombre total de lignes traitées
+  - Nombre de succès/échecs
+  - Détails des erreurs
+  - Statistiques par feuille
+
+Ce contrôleur est conçu pour être robuste et fournir un maximum d'informations sur le processus d'importation, tout en maintenant l'intégrité des données.

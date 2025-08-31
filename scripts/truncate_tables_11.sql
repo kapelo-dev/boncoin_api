@@ -1,0 +1,1 @@
+TRUNCATE TABLE "Zones_Protegees" CASCADE;

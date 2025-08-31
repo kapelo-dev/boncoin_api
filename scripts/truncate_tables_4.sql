@@ -1,0 +1,1 @@
+TRUNCATE TABLE "Favorites" CASCADE;

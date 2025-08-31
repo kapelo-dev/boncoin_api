@@ -1,0 +1,1 @@
+TRUNCATE TABLE "Parcs_Jardins" CASCADE;
